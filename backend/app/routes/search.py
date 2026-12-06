@@ -63,11 +63,19 @@ def get_filters(
         column_name: str,
         is_bhk: bool = False,
     ):
-        if column_name not in df.columns:
+        matching_column = next(
+            (
+                column
+                for column in df.columns
+                if str(column).strip().casefold() == column_name.casefold()
+            ),
+            None,
+        )
+        if matching_column is None:
             return []
 
         raw_values = (
-            df[column_name]
+            df[matching_column]
             .dropna()
             .unique()
         )

@@ -33,6 +33,10 @@ export default function SearchFilters({ filters, onSearch, loading }: SearchFilt
   const filteredLocations = filters.locations.filter(loc =>
     loc.toLowerCase().includes(visibleLocationSearch.toLowerCase())
   );
+  const typedLocation = visibleLocationSearch.trim();
+  const hasExactLocation = filters.locations.some(
+    (item) => item.toLowerCase() === typedLocation.toLowerCase()
+  );
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,7 +57,7 @@ export default function SearchFilters({ filters, onSearch, loading }: SearchFilt
       property_type: propertyType,
       bhk: bhkNum,
       budget_cr: budgetNum,
-      location: selectedLocation || '',
+      location: selectedLocation || locationSearch.trim(),
       status: status,
       mode: mode,
     });
@@ -130,7 +134,10 @@ export default function SearchFilters({ filters, onSearch, loading }: SearchFilt
             type="text"
             placeholder="Search Location..."
             value={visibleLocationSearch}
-            onFocus={() => setShowLocationDropdown(true)}
+            onFocus={() => {
+              if (selectedLocation) setLocationSearch('');
+              setShowLocationDropdown(true);
+            }}
             onKeyDown={(event) => {
               if (event.key === 'Escape') setShowLocationDropdown(false);
               if (event.key === 'Enter' && filteredLocations.length === 1) {
@@ -183,8 +190,20 @@ export default function SearchFilters({ filters, onSearch, loading }: SearchFilt
                   {loc}
                 </button>
               ))}
-              {filteredLocations.length === 0 && (
-                <p className="px-3 py-2 text-sm text-slate-500">No locations found</p>
+              {typedLocation && !hasExactLocation && (
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={false}
+                  onClick={() => {
+                    setLocation('');
+                    setLocationSearch(typedLocation);
+                    setShowLocationDropdown(false);
+                  }}
+                  className="w-full rounded-lg px-3 py-2 text-left text-sm text-blue-700 transition hover:bg-blue-50"
+                >
+                  Search using “{typedLocation}”
+                </button>
               )}
             </div>
           )}
@@ -193,7 +212,7 @@ export default function SearchFilters({ filters, onSearch, loading }: SearchFilt
               Selected
             </span>
           )}
-          <p className="mt-1.5 text-xs text-slate-400">Start typing to filter, then select a location.</p>
+          <p className="mt-1.5 text-xs text-slate-400">Browse all inventory locations or search using any location you type.</p>
         </div>
 
         {/* 5. Status Dropdown */}
