@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Property Matching Agent — Frontend
 
-## Getting Started
+The frontend is a Next.js application in this directory. From `frontend/`, install dependencies with `npm install`, start the local development server with `npm run dev`, and open <http://localhost:3000>. Run `npm run lint` and `npm run build` to validate changes.
 
-First, run the development server:
+## Deploying on Vercel
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This repository keeps the Next.js app in `frontend/`. Configure the Vercel project as follows:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Connect the GitHub repository `shankar-gouda12/property-matching-agent`.
+2. Set the **Production Branch** to `main`.
+3. Set **Root Directory** to `frontend` (not the repository root).
+4. Use the Next.js framework preset, `npm install` for install, and `npm run build` for build. The output directory should be managed by Next.js.
+5. Add `NEXT_PUBLIC_API_BASE_URL` to the Vercel environment variables for Production and Preview. Set it to the deployed backend API base URL, including `/api` (for example, `https://api.example.com/api`). Do not use `localhost` for a deployed frontend.
+6. Deploy a commit on `main`. In **Deployments**, confirm the Production deployment was built from that commit and is marked **Ready**. Confirm the production domain is assigned to that deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If GitHub has the commit but Vercel has not created a deployment, check the project's Git connection, Production Branch, and any Ignored Build Step configuration. If the deployment is Ready but the site is unchanged, verify its source commit and project domain; redeploy the intended commit with the build cache cleared if needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The backend must also allow requests from the deployed frontend origin in its CORS configuration.
