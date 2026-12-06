@@ -36,7 +36,10 @@ def get_credentials():
 
     # Refresh expired credentials
     if credentials and credentials.expired and credentials.refresh_token:
-        credentials.refresh(Request())
+        try:
+            credentials.refresh(Request())
+        except Exception:
+            credentials = None
 
     # First-time login
     if not credentials or not credentials.valid:

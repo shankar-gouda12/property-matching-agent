@@ -36,7 +36,11 @@ def get_credentials():
 
     if credentials and credentials.expired and credentials.refresh_token:
         print("Refreshing Google token...")
-        credentials.refresh(Request())
+        try:
+            credentials.refresh(Request())
+        except Exception as exc:
+            print(f"Token refresh failed ({exc}). Proceeding to re-authorization...")
+            credentials = None
 
     if not credentials or not credentials.valid:
         print("Starting Google authorization...")

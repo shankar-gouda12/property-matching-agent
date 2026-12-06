@@ -40,6 +40,13 @@ data = {
     ]
 }
 
+import os
+from pathlib import Path
+
+output_dir = Path(__file__).resolve().parent / "data"
+output_dir.mkdir(parents=True, exist_ok=True)
+output_path = output_dir / "Inventory.xlsx"
+
 df = pd.DataFrame(data)
-df.to_excel("data/Inventory.xlsx", index=False)
-print("Mock Inventory.xlsx created successfully in data/Inventory.xlsx")
+df.to_excel(output_path, index=False)
+print(f"Mock Inventory.xlsx created successfully at {output_path}")

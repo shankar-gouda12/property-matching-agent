@@ -8,7 +8,7 @@ export interface PropertyMatchDetails {
 
 export interface PropertyMatch {
   score: string;
-  details: Record<string, any>;
+  details: Record<string, string | number | boolean | null | undefined>;
   match_details: PropertyMatchDetails;
 }
 

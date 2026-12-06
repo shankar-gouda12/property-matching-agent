@@ -24,6 +24,19 @@ class Settings:
         "",
     )
 
+    GOOGLE_SERVICE_ACCOUNT_JSON = os.getenv(
+        "GOOGLE_SERVICE_ACCOUNT_JSON",
+        "",
+    )
+
+    GOOGLE_SERVICE_ACCOUNT_FILE = os.getenv(
+        "GOOGLE_SERVICE_ACCOUNT_FILE",
+        "",
+    )
+
+    USE_MOCK_DATA = os.getenv("USE_MOCK_DATA", "false").lower() in ("true", "1", "yes")
+    FALLBACK_TO_MOCK = os.getenv("FALLBACK_TO_MOCK", "true").lower() in ("true", "1", "yes")
+
     INVENTORY_HEADER_ROW = int(
         os.getenv("INVENTORY_HEADER_ROW", "2")
     )
@@ -50,7 +63,7 @@ class Settings:
         origin.strip()
         for origin in os.getenv(
             "CORS_ORIGINS",
-            "http://localhost:3000",
+            "http://localhost:3000,http://127.0.0.1:3000",
         ).split(",")
         if origin.strip()
     ]
