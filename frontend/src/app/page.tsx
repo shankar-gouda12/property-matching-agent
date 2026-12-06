@@ -32,6 +32,7 @@ export default function Home() {
   const [loadingFilters, setLoadingFilters] = useState(true);
   const [loadingSearch, setLoadingSearch] = useState(false);
   const [refreshingInventory, setRefreshingInventory] = useState(false);
+  const [searchFormResetKey, setSearchFormResetKey] = useState(0);
   const [matches, setMatches] = useState<PropertyMatch[]>([]);
   const [searchPerformed, setSearchPerformed] = useState(false);
   const [lastCriteria, setLastCriteria] = useState<SearchCriteria | null>(null);
@@ -201,20 +202,10 @@ export default function Home() {
         throw new Error(data.detail || 'Unable to refresh inventory.');
       }
       await fetchFilters(false);
-
-      if (lastCriteria) {
-        const searchResponse = await authorizedFetch('/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(lastCriteria),
-        });
-        if (!searchResponse.ok) {
-          const data = await searchResponse.json();
-          throw new Error(data.detail || 'Unable to refresh search results.');
-        }
-        const data = await searchResponse.json();
-        setMatches(data.matches);
-      }
+      setMatches([]);
+      setSearchPerformed(false);
+      setLastCriteria(null);
+      setSearchFormResetKey((key) => key + 1);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Unable to refresh inventory.');
     } finally {
@@ -320,7 +311,7 @@ export default function Home() {
             <p className="text-slate-500 font-medium">Reading inventory to build configuration filters...</p>
           </div>
         ) : (
-          <SearchFilters filters={filters} onSearch={handleSearch} loading={loadingSearch} />
+          <SearchFilters key={searchFormResetKey} filters={filters} onSearch={handleSearch} loading={loadingSearch} />
         )}
 
         {/* Results Component */}
